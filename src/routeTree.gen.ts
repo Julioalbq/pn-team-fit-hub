@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlunosRouteImport } from './routes/alunos'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ConviteRouteImport } from './routes/convite'
+import { Route as DietaRouteImport } from './routes/dieta'
+import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as EvasaoRouteImport } from './routes/evasao'
+import { Route as PainelRouteImport } from './routes/painel'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as PrescricoesRouteImport } from './routes/prescricoes'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TreinoRouteImport } from './routes/treino'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlunosRoute = AlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConviteRoute = ConviteRouteImport.update({
+  id: '/convite',
+  path: '/convite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DietaRoute = DietaRouteImport.update({
+  id: '/dieta',
+  path: '/dieta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipeRoute = EquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvasaoRoute = EvasaoRouteImport.update({
+  id: '/evasao',
+  path: '/evasao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelRoute = PainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosRoute = PlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrescricoesRoute = PrescricoesRouteImport.update({
+  id: '/prescricoes',
+  path: '/prescricoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreinoRoute = TreinoRouteImport.update({
+  id: '/treino',
+  path: '/treino',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/convite': typeof ConviteRoute
+  '/dieta': typeof DietaRoute
+  '/equipe': typeof EquipeRoute
+  '/evasao': typeof EvasaoRoute
+  '/painel': typeof PainelRoute
+  '/perfil': typeof PerfilRoute
+  '/planos': typeof PlanosRoute
+  '/prescricoes': typeof PrescricoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/treino': typeof TreinoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/convite': typeof ConviteRoute
+  '/dieta': typeof DietaRoute
+  '/equipe': typeof EquipeRoute
+  '/evasao': typeof EvasaoRoute
+  '/painel': typeof PainelRoute
+  '/perfil': typeof PerfilRoute
+  '/planos': typeof PlanosRoute
+  '/prescricoes': typeof PrescricoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/treino': typeof TreinoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/convite': typeof ConviteRoute
+  '/dieta': typeof DietaRoute
+  '/equipe': typeof EquipeRoute
+  '/evasao': typeof EvasaoRoute
+  '/painel': typeof PainelRoute
+  '/perfil': typeof PerfilRoute
+  '/planos': typeof PlanosRoute
+  '/prescricoes': typeof PrescricoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/treino': typeof TreinoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/chat'
+    | '/convite'
+    | '/dieta'
+    | '/equipe'
+    | '/evasao'
+    | '/painel'
+    | '/perfil'
+    | '/planos'
+    | '/prescricoes'
+    | '/reset-password'
+    | '/treino'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/chat'
+    | '/convite'
+    | '/dieta'
+    | '/equipe'
+    | '/evasao'
+    | '/painel'
+    | '/perfil'
+    | '/planos'
+    | '/prescricoes'
+    | '/reset-password'
+    | '/treino'
+  id:
+    | '__root__'
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/chat'
+    | '/convite'
+    | '/dieta'
+    | '/equipe'
+    | '/evasao'
+    | '/painel'
+    | '/perfil'
+    | '/planos'
+    | '/prescricoes'
+    | '/reset-password'
+    | '/treino'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlunosRoute: typeof AlunosRoute
+  AuthRoute: typeof AuthRoute
+  ChatRoute: typeof ChatRoute
+  ConviteRoute: typeof ConviteRoute
+  DietaRoute: typeof DietaRoute
+  EquipeRoute: typeof EquipeRoute
+  EvasaoRoute: typeof EvasaoRoute
+  PainelRoute: typeof PainelRoute
+  PerfilRoute: typeof PerfilRoute
+  PlanosRoute: typeof PlanosRoute
+  PrescricoesRoute: typeof PrescricoesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  TreinoRoute: typeof TreinoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alunos': {
+      id: '/alunos'
+      path: '/alunos'
+      fullPath: '/alunos'
+      preLoaderRoute: typeof AlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/convite': {
+      id: '/convite'
+      path: '/convite'
+      fullPath: '/convite'
+      preLoaderRoute: typeof ConviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dieta': {
+      id: '/dieta'
+      path: '/dieta'
+      fullPath: '/dieta'
+      preLoaderRoute: typeof DietaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipe': {
+      id: '/equipe'
+      path: '/equipe'
+      fullPath: '/equipe'
+      preLoaderRoute: typeof EquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evasao': {
+      id: '/evasao'
+      path: '/evasao'
+      fullPath: '/evasao'
+      preLoaderRoute: typeof EvasaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel': {
+      id: '/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof PainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos': {
+      id: '/planos'
+      path: '/planos'
+      fullPath: '/planos'
+      preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prescricoes': {
+      id: '/prescricoes'
+      path: '/prescricoes'
+      fullPath: '/prescricoes'
+      preLoaderRoute: typeof PrescricoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treino': {
+      id: '/treino'
+      path: '/treino'
+      fullPath: '/treino'
+      preLoaderRoute: typeof TreinoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlunosRoute: AlunosRoute,
+  AuthRoute: AuthRoute,
+  ChatRoute: ChatRoute,
+  ConviteRoute: ConviteRoute,
+  DietaRoute: DietaRoute,
+  EquipeRoute: EquipeRoute,
+  EvasaoRoute: EvasaoRoute,
+  PainelRoute: PainelRoute,
+  PerfilRoute: PerfilRoute,
+  PlanosRoute: PlanosRoute,
+  PrescricoesRoute: PrescricoesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  TreinoRoute: TreinoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

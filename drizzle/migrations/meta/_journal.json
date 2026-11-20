@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795165487240,
+      "tag": "0000_pn_team_access_and_care",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795165568249,
+      "tag": "0001_team_media_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795165622719,
+      "tag": "0002_verified_first_administrator",
+      "breakpoints": true
+    }
+  ]
+}

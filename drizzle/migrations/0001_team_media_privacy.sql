@@ -1,0 +1,3 @@
+CREATE POLICY team_media_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='team-media' AND public.in_team(((storage.foldername(name))[1])::uuid));
+CREATE POLICY team_media_upload ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='team-media' AND public.in_team(((storage.foldername(name))[1])::uuid) AND (storage.foldername(name))[2]=auth.uid()::text);
+CREATE POLICY team_media_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='team-media' AND (storage.foldername(name))[2]=auth.uid()::text);

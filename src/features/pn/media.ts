@@ -1,0 +1,14 @@
+import hero from '@/assets/home-hero.webp.asset.json';
+import logo from '@/assets/pn-logo.svg.asset.json';
+import lucas from '@/assets/lucas.webp.asset.json';
+import camila from '@/assets/camila.webp.asset.json';
+import julio from '@/assets/julio.webp.asset.json';
+import mariana from '@/assets/mariana.webp.asset.json';
+import pedro from '@/assets/pedro.webp.asset.json';
+import renata from '@/assets/renata.webp.asset.json';
+import pulldown from '@/assets/exercise-pulldown.webp.asset.json';
+import row from '@/assets/exercise-row.webp.asset.json';
+import curl from '@/assets/exercise-curl.webp.asset.json';
+import meal from '@/assets/meal-lunch.webp.asset.json';
+import video from '@/assets/video-legpress.webp.asset.json';
+export const media = { hero:hero.url,logo:logo.url,lucas:lucas.url,camila:camila.url,julio:julio.url,mariana:mariana.url,pedro:pedro.url,renata:renata.url,pulldown:pulldown.url,row:row.url,curl:curl.url,meal:meal.url,video:video.url };
