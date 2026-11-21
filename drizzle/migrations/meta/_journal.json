@@ -22,6 +22,13 @@
       "when": 1795165622719,
       "tag": "0002_verified_first_administrator",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795220863459,
+      "tag": "0003_invite_resend_revoke",
+      "breakpoints": true
     }
   ]
 }
