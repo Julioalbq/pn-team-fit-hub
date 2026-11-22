@@ -123,6 +123,38 @@ export type Database = {
         }
         Relationships: []
       }
+      student_metrics: {
+        Row: {
+          birth_date: string
+          height_cm: number
+          student_id: string
+          updated_at: string
+          weight_kg: number
+        }
+        Insert: {
+          birth_date: string
+          height_cm: number
+          student_id: string
+          updated_at?: string
+          weight_kg: number
+        }
+        Update: {
+          birth_date?: string
+          height_cm?: number
+          student_id?: string
+          updated_at?: string
+          weight_kg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_metrics_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_teams: {
         Row: {
           nutritionist_id: string | null

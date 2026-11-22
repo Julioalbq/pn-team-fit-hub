@@ -36,6 +36,13 @@
       "when": 1795322123703,
       "tag": "0004_block_self_invitations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795324490288,
+      "tag": "0005_student_body_metrics",
+      "breakpoints": true
     }
   ]
 }
