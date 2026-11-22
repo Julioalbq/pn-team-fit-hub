@@ -26,3 +26,25 @@ export const initialMessages:Message[] = [
  {id:'m3',student_id:'julio',sender_id:'nutritionist',channel:'nutritionist',body:'Prato do almoço aprovado! 48g de proteína atingidos, segue o plano para o pós-treino.',media_path:media.meal,media_type:'image',created_at:'2026-11-20T12:50:00Z'},
  {id:'m4',student_id:'julio',sender_id:'personal',channel:'team',body:'Equipe alinhada para a semana. Camila, ajustei o volume do treino de hoje para respeitar a recuperação do ombro.',media_path:null,media_type:null,created_at:'2026-11-20T13:00:00Z'},
 ];
+import type { WeekPlan } from './week';
+const backBiceps = exercises.map(x => `${x.name} · ${x.sets}×${x.reps.replace(' a ', '–').replace(' reps', '')} · ${x.weight}kg`).join('\n');
+export const demoWorkoutWeek: WeekPlan = {
+ mon: { title: 'Treino A · Peito e Tríceps', rest: false, text: 'Supino Reto · 4×8–10 · 60kg\nSupino Inclinado Halteres · 3×10 · 24kg\nCrucifixo Máquina · 3×12 · 40kg\nTríceps Corda · 3×12 · 25kg\nTríceps Francês · 3×10 · 14kg' },
+ tue: { title: 'Treino B · Costas e Bíceps', rest: false, text: backBiceps },
+ wed: { title: 'Treino C · Pernas', rest: false, text: 'Agachamento Livre · 4×8 · 70kg\nLeg Press 45° · 4×10 · 180kg\nCadeira Extensora · 3×12 · 50kg\nMesa Flexora · 3×12 · 40kg\nPanturrilha em Pé · 4×15 · 60kg' },
+ thu: { title: 'Treino D · Ombros e Abdômen', rest: false, text: 'Desenvolvimento Halteres · 4×10 · 22kg\nElevação Lateral · 3×12 · 10kg\nCrucifixo Inverso · 3×12 · 8kg\nAbdominal Infra · 3×15 · 0kg' },
+ fri: { title: 'Treino E · Full Body', rest: false, text: 'Levantamento Terra · 4×6 · 80kg\nRemada Curvada · 3×10 · 40kg\nSupino Reto · 3×10 · 55kg\nAfundo com Halteres · 3×12 · 14kg' },
+ sat: { title: 'Cardio e Mobilidade', rest: false, text: 'Esteira Inclinada · 1×30 min · 0kg\nMobilidade de Quadril · 3×10 · 0kg\nPrancha · 3×40s · 0kg' },
+ sun: { title: 'Descanso', rest: true, text: 'Caminhada leve e alongamento, se quiser.' },
+};
+const breakfast = 'Café da Manhã 07:30\nOvos mexidos · 2 unidades\nPão integral · 2 fatias\nMamão · 100g';
+const snack = 'Lanche da Tarde 16:00\nIogurte natural · 170g\nBanana · 1 unidade\nAveia · 30g';
+const day = (title: string, lunch: string, dinner: string) => ({ title, rest: false, text: `${breakfast}\n\nAlmoço 12:30\n${lunch}\n\n${snack}\n\nJantar 20:00\n${dinner}` });
+const chicken = 'Frango Grelhado · 150g\nArroz Integral · 120g\nFeijão · 80g\nSalada · à vontade';
+const fish = 'Peixe grelhado · 150g\nBatata-doce · 150g\nLegumes · à vontade';
+const beef = 'Patinho moído · 130g\nArroz Integral · 120g\nFeijão · 80g\nSalada · à vontade';
+export const demoNutritionWeek: WeekPlan = {
+ mon: day('Cardápio de treino', chicken, fish), tue: day('Cardápio de treino', beef, fish), wed: day('Cardápio de treino', chicken, 'Omelete · 3 ovos\nSalada · à vontade\nAzeite · 1 colher'),
+ thu: day('Cardápio de treino', beef, fish), fri: day('Cardápio de treino', chicken, fish), sat: day('Cardápio leve', fish, 'Sopa de legumes com frango · 400ml'),
+ sun: day('Cardápio livre com equilíbrio', chicken, 'Refeição livre · 1 prato'),
+};

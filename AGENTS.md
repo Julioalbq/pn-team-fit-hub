@@ -34,3 +34,4 @@ use the editor.
 - Health data access is scoped by `student_teams`: personal acts on workouts/pain, nutritionist on meals/nutrition, admin manages access only. Why: least-privilege access to sensitive data.
 - Signed-out visitors see an in-memory demo with a profile switcher; signed-in users only see Cloud data. Why: demo never mixes with real records.
 - Screen logic lives in `src/features/pn/`; route files only set head metadata and render a screen. Why: keeps routes thin and shared UI in one place.
+- Workout and nutrition prescriptions are one weekly plan per student and kind in `care_plans.content.days` (mon…sun); parsing and weekday rules live in `src/features/pn/week.ts`. Why: one source for staff editing and the student's day view.

@@ -6,3 +6,4 @@
 - [x] Persist workouts, sets, pain reports, nutrition, hydration, check-ins and contextual team messages.
 - [x] Complete staff triage, prescriptions and student management.
 - [x] Verify core flows and all four requested viewport sizes.
+- [x] Weekly plans (Monday–Sunday) for workouts and nutrition, edited by staff and shown day by day to students.
