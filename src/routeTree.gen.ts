@@ -17,6 +17,7 @@ import { Route as ConviteRouteImport } from './routes/convite'
 import { Route as DietaRouteImport } from './routes/dieta'
 import { Route as EquipeRouteImport } from './routes/equipe'
 import { Route as EvasaoRouteImport } from './routes/evasao'
+import { Route as MercadoRouteImport } from './routes/mercado'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PlanosRouteImport } from './routes/planos'
@@ -64,6 +65,11 @@ const EvasaoRoute = EvasaoRouteImport.update({
   path: '/evasao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MercadoRoute = MercadoRouteImport.update({
+  id: '/mercado',
+  path: '/mercado',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PainelRoute = PainelRouteImport.update({
   id: '/painel',
   path: '/painel',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/dieta': typeof DietaRoute
   '/equipe': typeof EquipeRoute
   '/evasao': typeof EvasaoRoute
+  '/mercado': typeof MercadoRoute
   '/painel': typeof PainelRoute
   '/perfil': typeof PerfilRoute
   '/planos': typeof PlanosRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/dieta': typeof DietaRoute
   '/equipe': typeof EquipeRoute
   '/evasao': typeof EvasaoRoute
+  '/mercado': typeof MercadoRoute
   '/painel': typeof PainelRoute
   '/perfil': typeof PerfilRoute
   '/planos': typeof PlanosRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/dieta': typeof DietaRoute
   '/equipe': typeof EquipeRoute
   '/evasao': typeof EvasaoRoute
+  '/mercado': typeof MercadoRoute
   '/painel': typeof PainelRoute
   '/perfil': typeof PerfilRoute
   '/planos': typeof PlanosRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/dieta'
     | '/equipe'
     | '/evasao'
+    | '/mercado'
     | '/painel'
     | '/perfil'
     | '/planos'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/dieta'
     | '/equipe'
     | '/evasao'
+    | '/mercado'
     | '/painel'
     | '/perfil'
     | '/planos'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/dieta'
     | '/equipe'
     | '/evasao'
+    | '/mercado'
     | '/painel'
     | '/perfil'
     | '/planos'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   DietaRoute: typeof DietaRoute
   EquipeRoute: typeof EquipeRoute
   EvasaoRoute: typeof EvasaoRoute
+  MercadoRoute: typeof MercadoRoute
   PainelRoute: typeof PainelRoute
   PerfilRoute: typeof PerfilRoute
   PlanosRoute: typeof PlanosRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EvasaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mercado': {
+      id: '/mercado'
+      path: '/mercado'
+      fullPath: '/mercado'
+      preLoaderRoute: typeof MercadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/painel': {
       id: '/painel'
       path: '/painel'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   DietaRoute: DietaRoute,
   EquipeRoute: EquipeRoute,
   EvasaoRoute: EvasaoRoute,
+  MercadoRoute: MercadoRoute,
   PainelRoute: PainelRoute,
   PerfilRoute: PerfilRoute,
   PlanosRoute: PlanosRoute,
