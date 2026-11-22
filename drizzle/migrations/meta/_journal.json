@@ -29,6 +29,13 @@
       "when": 1795220863459,
       "tag": "0003_invite_resend_revoke",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795322123703,
+      "tag": "0004_block_self_invitations",
+      "breakpoints": true
     }
   ]
 }
