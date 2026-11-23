@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      body_logs: {
+        Row: {
+          arm_cm: number | null
+          chest_cm: number | null
+          created_at: string
+          hip_cm: number | null
+          id: string
+          logged_on: string
+          note: string
+          photo_path: string | null
+          student_id: string
+          thigh_cm: number | null
+          waist_cm: number | null
+          weight_kg: number | null
+        }
+        Insert: {
+          arm_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          hip_cm?: number | null
+          id?: string
+          logged_on?: string
+          note?: string
+          photo_path?: string | null
+          student_id?: string
+          thigh_cm?: number | null
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Update: {
+          arm_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          hip_cm?: number | null
+          id?: string
+          logged_on?: string
+          note?: string
+          photo_path?: string | null
+          student_id?: string
+          thigh_cm?: number | null
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "body_logs_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       care_events: {
         Row: {
           author_id: string
@@ -21,8 +74,11 @@ export type Database = {
           created_at: string
           id: string
           kind: string
+          resolved_at: string | null
           resolved_by: string | null
           response: string | null
+          seen_at: string | null
+          seen_by: string | null
           status: string
           student_id: string
         }
@@ -32,8 +88,11 @@ export type Database = {
           created_at?: string
           id?: string
           kind: string
+          resolved_at?: string | null
           resolved_by?: string | null
           response?: string | null
+          seen_at?: string | null
+          seen_by?: string | null
           status?: string
           student_id: string
         }
@@ -43,8 +102,11 @@ export type Database = {
           created_at?: string
           id?: string
           kind?: string
+          resolved_at?: string | null
           resolved_by?: string | null
           response?: string | null
+          seen_at?: string | null
+          seen_by?: string | null
           status?: string
           student_id?: string
         }
@@ -96,6 +158,102 @@ export type Database = {
           },
         ]
       }
+      channel_reads: {
+        Row: {
+          channel: string
+          read_at: string
+          student_id: string
+          user_id: string
+        }
+        Insert: {
+          channel: string
+          read_at?: string
+          student_id: string
+          user_id?: string
+        }
+        Update: {
+          channel?: string
+          read_at?: string
+          student_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_reads_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meal_logs: {
+        Row: {
+          day: string
+          id: string
+          items: Json
+          meal: string
+          reason: string | null
+          status: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          day: string
+          id?: string
+          items?: Json
+          meal: string
+          reason?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Update: {
+          day?: string
+          id?: string
+          items?: Json
+          meal?: string
+          reason?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_logs_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      privacy_consents: {
+        Row: {
+          accepted_at: string
+          user_id: string
+          version: string
+        }
+        Insert: {
+          accepted_at?: string
+          user_id?: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          user_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "privacy_consents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -122,6 +280,41 @@ export type Database = {
           preferences?: Json
         }
         Relationships: []
+      }
+      student_health: {
+        Row: {
+          goals: Json
+          injuries: string
+          restrictions: string
+          routine: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          goals?: Json
+          injuries?: string
+          restrictions?: string
+          routine?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Update: {
+          goals?: Json
+          injuries?: string
+          restrictions?: string
+          routine?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_health_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       student_metrics: {
         Row: {
@@ -241,6 +434,7 @@ export type Database = {
         Row: {
           body: string
           channel: string
+          context: Json | null
           created_at: string
           id: string
           media_path: string | null
@@ -251,6 +445,7 @@ export type Database = {
         Insert: {
           body?: string
           channel: string
+          context?: Json | null
           created_at?: string
           id?: string
           media_path?: string | null
@@ -261,6 +456,7 @@ export type Database = {
         Update: {
           body?: string
           channel?: string
+          context?: Json | null
           created_at?: string
           id?: string
           media_path?: string | null
@@ -324,6 +520,7 @@ export type Database = {
         Returns: boolean
       }
       in_team: { Args: { _student: string }; Returns: boolean }
+      mark_event_seen: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "student" | "personal" | "nutritionist" | "admin"

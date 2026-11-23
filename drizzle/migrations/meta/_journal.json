@@ -43,6 +43,13 @@
       "when": 1795324490288,
       "tag": "0005_student_body_metrics",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795393346217,
+      "tag": "0006_screen_improvements_tracking",
+      "breakpoints": true
     }
   ]
 }
