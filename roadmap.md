@@ -8,3 +8,4 @@
 - [x] Verify core flows and all four requested viewport sizes.
 - [x] Weekly plans (Monday–Sunday) for workouts and nutrition, edited by staff and shown day by day to students.
 - [x] Mercado: weekly shopping list with exact amounts per ingredient from the nutrition plan.
+- [x] Student age (from birth date), weight and height, shared only with their personal and nutritionist.
