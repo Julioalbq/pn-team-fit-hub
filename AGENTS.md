@@ -35,3 +35,7 @@ use the editor.
 - Signed-out visitors see an in-memory demo with a profile switcher; signed-in users only see Cloud data. Why: demo never mixes with real records.
 - Screen logic lives in `src/features/pn/`; route files only set head metadata and render a screen. Why: keeps routes thin and shared UI in one place.
 - Workout and nutrition prescriptions are one weekly plan per student and kind in `care_plans.content.days` (mon…sun); parsing and weekday rules live in `src/features/pn/week.ts`. Why: one source for staff editing and the student's day view.
+- Workout history and progress rules live in `progression.ts`; each set event carries session, weekday, series number and effort. Why: daily targets and summaries use the same durable records.
+- Meal intake lives in `meal_logs`, separate from photo-validation events; `foods.ts` calculates approximate macros and equivalent swaps, and `nutrition.ts` calculates adherence. Why: marking an item eaten is not approving a plate photo.
+- Health details and evolution logs use team-scoped tables, while notification preferences remain on the user's profile; read receipts use `channel_reads`. Why: sensitive data and per-user preferences have different access scopes.
+- Private images, videos and audio share `attachment.tsx` with short-lived signed URLs. Why: all attachment surfaces recheck current team access when renewing links.

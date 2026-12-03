@@ -73,7 +73,7 @@ export const demoSetEvents: CareEvent[] = WEEK_DAYS.flatMap((d, index) => [2, 1]
 export const demoMealLogs: MealLog[] = [1, 0].flatMap(weeksBack => WEEK_DAYS.flatMap((d, index) => {
  const date = dateOfWeekday(index, weeksBack, 12); const today = isoDay(DEMO_NOW); const day = isoDay(date);
  if (day > today) return [];
- return parseMeals(demoNutritionWeek[d.key].text).filter(m => m.items.length).flatMap((m, mi) => {
+ return parseMeals(demoNutritionWeek[d.key].text).filter(m => m.items.length).flatMap((m, mi): MealLog[] => {
   if (day === today && mi > 0) return [];
   const log = blankLog('julio', day, m); const seed = (index * 7 + mi * 3 + weeksBack) % 9;
   if (seed === 4) return [{ ...log, status: 'skipped' as const, reason: 'Sem tempo' }];
