@@ -19,8 +19,8 @@ export interface CareEvent { id:string; student_id:string; kind:string; content:
 export interface MsgContext { type:'exercise'|'meal'|'pain'; name:string; day?:string; set?:number; }
 export interface Message { id:string; student_id:string; sender_id:string; channel:string; body:string; media_path:string|null; media_type:string|null; created_at:string; context?:MsgContext|null; }
 export const initialEvents:CareEvent[] = [
- {id:'demo-pain',student_id:'julio',kind:'pain',content:{area:'Ombro Direito',intensity:7,exercise:'Desenvolvimento Halteres',set:2,day:'thu',description:'Dor aguda no ombro direito ao passar de 90°'},status:'pending',response:null,created_at:new Date(Date.now()-35*60000).toISOString(),seen_at:new Date(Date.now()-20*60000).toISOString(),resolved_at:null},
- {id:'demo-meal',student_id:'mariana',kind:'meal',content:{meal:'Almoço',image:media.meal},status:'pending',response:null,created_at:new Date().toISOString()},
+ {id:'demo-pain',student_id:'julio',kind:'pain',content:{area:'Ombro Direito',intensity:7,exercise:'Desenvolvimento Halteres',set:2,day:'thu',description:'Dor aguda no ombro direito ao passar de 90°'},status:'pending',response:null,created_at:new Date('2026-11-20T14:00:00Z').toISOString(),seen_at:new Date('2026-11-20T14:15:00Z').toISOString(),resolved_at:null},
+ {id:'demo-meal',student_id:'mariana',kind:'meal',content:{meal:'Almoço',image:media.meal},status:'pending',response:null,created_at:'2026-11-20T14:35:00Z'},
 ];
 export const initialMessages:Message[] = [
  {id:'m1',student_id:'julio',sender_id:'personal',channel:'personal',body:'Júlio, reduza 2kg na próxima série e foque na retração de escápulas. Grave a execução de frente se o incômodo persistir.',media_path:null,media_type:null,created_at:'2026-11-20T14:32:00Z'},
@@ -55,7 +55,7 @@ import { parseExercises, parseMeals, WEEK_DAYS } from './week';
 import { repRange, type Effort } from './progression';
 import { blankLog, isoDay, type MealLog } from './nutrition';
 import type { BodyLog, Health } from './health';
-const DEMO_NOW = new Date();
+const DEMO_NOW = new Date('2026-12-05T12:00:00Z');
 const dateOfWeekday = (index: number, weeksBack: number, hour: number) => { const d = new Date(DEMO_NOW.getFullYear(), DEMO_NOW.getMonth(), DEMO_NOW.getDate() - ((DEMO_NOW.getDay() + 6) % 7) + index - weeksBack * 7, hour); return d; };
 /** Two previous weeks of sets for Júlio, so "última vez" and the progression have history. */
 export const demoSetEvents: CareEvent[] = WEEK_DAYS.flatMap((d, index) => [2, 1].flatMap(weeksBack => {

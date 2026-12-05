@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { isLoadOutlier, recentMax, repRange, sessionSummary, suggestTarget, toSetLogs, type SetLog } from './progression';
+import { isLoadOutlier, recentMax, repRange, sessionSummary, suggestTarget, suggestSetTarget, toSetLogs, type SetLog } from './progression';
 const s = (weight: number, reps: number, effort: SetLog['effort'], set = 1, session = 'a'): SetLog => ({ exercise: 'Supino', weight, reps, set, effort, session, at: `2026-11-1${session === 'a' ? 0 : 1}T10:00:00Z` });
 describe('progressão automática', () => {
+ it('cada série usa a própria última carga e esforço', () => {
+  const last = [s(70, 12, 'easy', 1), s(60, 10, 'limit', 2)];
+  expect(suggestSetTarget({weight:50,reps:'10–12'},last,1)).toMatchObject({weight:73.5,reps:12});
+  expect(suggestSetTarget({weight:50,reps:'10–12'},last,2)).toMatchObject({weight:60,reps:10});
+ });
  it('sobe 5% de carga quando todas as séries foram fáceis', () => { expect(suggestTarget({ weight: 60, reps: '8–12' }, [s(70, 10, 'easy'), s(70, 10, 'easy', 2)]).weight).toBe(73.5); });
  it('mantém carga e repetições quando alguma série foi no limite', () => { const t = suggestTarget({ weight: 60, reps: '10–12' }, [s(70, 10, 'ideal'), s(70, 10, 'limit', 2)]); expect([t.weight, t.reps]).toEqual([70, 10]); });
  it('com esforço ideal soma 1 repetição até o topo da faixa', () => { const t = suggestTarget({ weight: 60, reps: '10–12' }, [s(70, 11, 'ideal')]); expect([t.weight, t.reps]).toEqual([70, 12]); });

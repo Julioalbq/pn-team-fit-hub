@@ -86,6 +86,11 @@ export function suggestTarget(plan: { weight: number; reps: string }, last: SetL
 }
 
 export interface Record_ { exercise: string; weight: number; previous: number; }
+/** Each series progresses from its own effort and load, not the heaviest series. */
+export function suggestSetTarget(plan: { weight: number; reps: string }, last: SetLog[], set: number): Target {
+ const previous = last.find(log => log.set === set);
+ return suggestTarget(plan, previous ? [previous] : []);
+}
 export interface Summary { volume: number; sets: number; exercises: number; records: Record_[]; }
 /** Total volume (kg × reps), sets, and personal records (heaviest load ever for an exercise already done before). */
 export function sessionSummary(logs: SetLog[], session: string): Summary {
