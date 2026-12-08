@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Toaster } from '@/components/ui/sonner';
+import { ThemeProvider } from '@/features/pn/theme';
 import { PNProvider } from '@/features/pn/store';
 
 function NotFoundComponent() {
@@ -126,7 +126,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <PNProvider><Outlet /><Toaster theme="dark" richColors position="top-center" /></PNProvider>
+      <ThemeProvider><PNProvider><Outlet /></PNProvider></ThemeProvider>
     </QueryClientProvider>
   );
 }

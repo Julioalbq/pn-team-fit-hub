@@ -40,3 +40,4 @@ use the editor.
 - Health details and evolution logs use team-scoped tables, while notification preferences remain on the user's profile; read receipts use `channel_reads`. Why: sensitive data and per-user preferences have different access scopes.
 - Private images, videos and audio share `attachment.tsx` with short-lived signed URLs. Why: all attachment surfaces recheck current team access when renewing links.
 - Demo fixtures use a fixed reference date and authenticated profile forms wait for account loading. Why: server rendering must match hydration and real account forms must never start with demo values.
+- Theme state lives in a shared client-side provider, restores device storage after hydration, and switches global semantic CSS tokens and toast appearance. Why: every screen uses the same preference without mixing presentation settings into health records.

@@ -73,6 +73,7 @@
 }
 
 :root, .dark {
+  color-scheme: dark;
   --radius: 1.5rem;
   --background: #0B0B10; --foreground: #FAFAFA;
   --card: #16161B; --card-foreground: #FAFAFA;
@@ -91,6 +92,24 @@
   --overlay: #0B0B10B8;
   --sidebar: #0B0B10; --sidebar-foreground: #FAFAFA; --sidebar-primary: #7E22CE; --sidebar-primary-foreground: #FFFFFF; --sidebar-accent: #241134; --sidebar-accent-foreground: #C78DFF; --sidebar-border: #26262C; --sidebar-ring: #A855F7;
 }
+.light {
+  color-scheme: light;
+  --background: #FFFFFF; --foreground: #201629;
+  --card: #FAF8FC; --card-foreground: #201629;
+  --popover: #FFFFFF; --popover-foreground: #201629;
+  --primary: #7E22CE; --primary-foreground: #FFFFFF;
+  --secondary: #F1E7FC; --secondary-foreground: #6B21A8;
+  --muted: #EDE9F0; --muted-foreground: #706679;
+  --accent: #F1E7FC; --accent-foreground: #6B21A8;
+  --destructive: #BD284C; --destructive-foreground: #FFFFFF;
+  --border: #E2DAE9; --input: #D7CDDF; --ring: #7E22CE;
+  --success: #087D60; --warning: #94600C;
+  --violet-bright: #7E22CE; --violet-deep: #6B21A8;
+  --hero-shade: linear-gradient(90deg, #FAF8FC 0%, #FAF8FCB8 38%, #FAF8FC22 100%), linear-gradient(0deg, #FAF8FC 0%, transparent 80%);
+  --glow: 0 0 26px -9px #7E22CE40;
+  --overlay: #20162933;
+  --sidebar: #FFFFFF; --sidebar-foreground: #201629; --sidebar-primary: #7E22CE; --sidebar-primary-foreground: #FFFFFF; --sidebar-accent: #F1E7FC; --sidebar-accent-foreground: #6B21A8; --sidebar-border: #E2DAE9; --sidebar-ring: #7E22CE;
+}
 @theme inline {
  --color-success: var(--success); --color-warning: var(--warning); --color-violet-bright: var(--violet-bright); --color-overlay: var(--overlay);
  --font-sans: 'Manrope', sans-serif; --font-heading: 'Archivo', sans-serif;
@@ -107,6 +126,7 @@
  label { display:grid; gap:7px; font-size:13px; color:var(--muted-foreground); }
 }
 .primary-fill, .panel.primary-fill { background-image:var(--primary-gradient); box-shadow:var(--glow); }
+.panel.primary-fill { color:var(--primary-foreground); }
 .phone-shell { width:100%; max-width:460px; min-height:100dvh; margin:auto; position:relative; padding:20px 16px 104px; }
 .panel { border:1px solid var(--border); border-radius:24px; background-color:var(--card); }
 .eyebrow { text-transform:uppercase; font-size:10px; font-weight:700; color:var(--muted-foreground); letter-spacing:2px; }
