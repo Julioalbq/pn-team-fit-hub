@@ -9,7 +9,7 @@
 - [x] Weekly plans (Monday–Sunday) for workouts and nutrition, edited by staff and shown day by day to students.
 - [x] Mercado: weekly shopping list with exact amounts per ingredient from the nutrition plan.
 - [x] Student age (from birth date), weight and height, shared only with their personal and nutritionist.
-- [ ] Treino: última vez e meta por série, alerta de carga >30%, esforço por série com progressão, sair com confirmação e salvamento, vídeo na série, resumo com compartilhar.
-- [ ] Dieta: marcar "comi" por item e ajustar quantidade, calorias/macros automáticos, substituições equivalentes, pular refeição com justificativa, cronograma do dia, aderência semanal.
-- [ ] Chat: vínculo clicável com exercício/refeição, confirmação de leitura, prazo de 2h para dor, aviso médico padrão, áudio e foto direto do chat.
-- [ ] Perfil: lesões, restrições, rotina, metas com prazo, notificações, fotos de evolução, medidas, gráfico de peso, consentimento LGPD, exportar e excluir dados.
+- [x] Treino: última vez e meta por série, alerta de carga >30%, esforço por série com progressão, sair com confirmação e salvamento, vídeo na série, resumo com compartilhar.
+- [x] Dieta: marcar "comi" por item e ajustar quantidade, calorias/macros automáticos, substituições equivalentes, pular refeição com justificativa, cronograma do dia, aderência semanal.
+- [x] Chat: vínculo clicável com exercício/refeição, confirmação de leitura, prazo de 2h para dor, aviso médico padrão, áudio e foto direto do chat.
+- [x] Perfil: lesões, restrições, rotina, metas com prazo, preferências de notificação, fotos de evolução, medidas, gráfico de peso, consentimento LGPD, exportar e excluir dados.
