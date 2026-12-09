@@ -13,3 +13,4 @@
 - [x] Dieta: marcar "comi" por item e ajustar quantidade, calorias/macros automáticos, substituições equivalentes, pular refeição com justificativa, cronograma do dia, aderência semanal.
 - [x] Chat: vínculo clicável com exercício/refeição, confirmação de leitura, prazo de 2h para dor, aviso médico padrão, áudio e foto direto do chat.
 - [x] Perfil: lesões, restrições, rotina, metas com prazo, preferências de notificação, fotos de evolução, medidas, gráfico de peso, consentimento LGPD, exportar e excluir dados.
+- [ ] Importar PDF nas prescrições: ler treino ou dieta, revisar os sete dias e aplicar à semana.
