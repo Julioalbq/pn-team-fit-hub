@@ -32,6 +32,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}<Toaster theme={theme} richColors position="top-center" /></ThemeContext.Provider>;
 }
 
+export function useTheme() { return useContext(ThemeContext); }
+
 export function ThemeToggle() {
   const { theme, toggle } = useContext(ThemeContext);
   const label = theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';

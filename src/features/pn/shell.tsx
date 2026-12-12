@@ -4,10 +4,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { WEEK_DAYS, type DayKey } from './week';
 import { Button } from '@/components/ui/button';
 import { media } from './media';
-import { ThemeToggle } from './theme';
+import { ThemeToggle, useTheme } from './theme';
 import { usePN } from './store';
 import type { Role } from './permissions';
-export function Logo({small=false}:{small?:boolean}) { return <img src={media.logo} alt="PN CLUB" className={small?'size-10 shrink-0':'size-12 shrink-0'} />; }
+export function Logo({small=false,large=false}:{small?:boolean;large?:boolean}) { const {theme}=useTheme(); return <img src={theme==='dark'?media.logoDark:media.logoLight} alt="PN CLUB" className={`${large?'size-24':small?'size-10':'size-12'} shrink-0 object-contain`} />; }
 export function Avatar({src,name,size='size-10'}:{src?:string|undefined;name:string;size?:string}) { return src?<img className={`avatar ${size}`} src={src} alt={name}/>:<div className={`avatar bg-secondary text-secondary-foreground flex items-center justify-center font-bold ${size}`}>{name.charAt(0)}</div>; }
 export function ProfileSwitcher(){const p=usePN();return <div className="flex items-center gap-2">{p.demo?<label className="relative"><select aria-label="Perfil de demonstração" value={p.demoRole} onChange={e=>p.changeDemoRole(e.target.value as Role)} className="appearance-none text-[11px] py-2 pl-3 pr-7 rounded-full border-border bg-card"><option value="student">Aluno · Demo</option><option value="personal">Personal · Demo</option><option value="nutritionist">Nutri · Demo</option><option value="admin">Admin · Demo</option></select><ChevronDown className="absolute right-2 top-2.5 size-3 pointer-events-none"/></label>:<span className="badge">{p.roles.includes('admin')?'Administrador':p.roles.includes('personal')?'Personal':p.roles.includes('nutritionist')?'Nutricionista':'Aluno'}</span>}{p.demo&&<Button variant="ghost" size="icon" asChild title="Entrar na minha conta"><Link to="/auth"><LogIn/></Link></Button>}</div>;}
 const tabs=[{to:'/',label:'Início',icon:Home},{to:'/treino',label:'Treino',icon:Dumbbell},{to:'/dieta',label:'Dieta',icon:Apple},{to:'/chat',label:'Chat',icon:MessageSquare},{to:'/perfil',label:'Perfil',icon:User}] as const;
