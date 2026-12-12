@@ -74,7 +74,11 @@ export const interpretPlanPdf = createServerFn({ method: 'POST' })
    const parsed = responseSchema.safeParse(JSON.parse(output));
    if (!parsed.success || new Set(parsed.data.days.map(day => day.day)).size !== 7) throw new Error('Invalid weekly plan response');
    const week = emptyWeek();
-   for (const day of parsed.data.days) week[day.day] = { title: day.title.trim(), text: day.text.trim(), rest: day.rest };
+   for (const day of parsed.data.days) {
+    const title = day.title.trim();
+    const text = day.text.trim();
+    week[day.day] = { title: title || (day.rest ? 'Descanso' : text ? data.kind === 'nutrition' ? 'Cardápio' : 'Treino' : ''), text, rest: day.rest };
+   }
    return { week };
   } catch (error) {
    if (error instanceof gateway.GatewayError) console.error('Falha do gateway ao interpretar PDF', error.code, error.outcome);

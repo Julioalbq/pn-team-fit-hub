@@ -74,7 +74,8 @@ export function localWeekFromText(text: string, kind: PlanKind): WeekPlan {
    : /\d+\s*[x×]\s*\d+/i.test(first) || first.includes('·') || /^descanso\b/i.test(first);
   const hasTitle = lines.length > 1 && !firstIsContent;
   const title = rest ? 'Descanso' : hasTitle ? first : kind === 'nutrition' ? 'Cardápio' : 'Treino';
-  week[section.day] = { title, text: lines.slice(hasTitle ? 1 : 0).join('\n'), rest };
+  const content = lines.slice(hasTitle ? 1 : 0).join('\n');
+  week[section.day] = { title, text: rest && /^descanso$/i.test(content) ? '' : content, rest };
  }
  return week;
 }

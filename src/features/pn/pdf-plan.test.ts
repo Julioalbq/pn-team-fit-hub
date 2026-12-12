@@ -32,6 +32,10 @@ describe('PDF prescription import', () => {
   expect(result.tue.text).toContain('Frango · 150g');
   expect(result.wed.text).toBe('');
  });
+ it('recognizes a rest day without duplicating its heading as guidance', () => {
+  const result = localWeekFromText('SEGUNDA-FEIRA\nDescanso', 'workout');
+  expect(result.mon).toEqual({ title: 'Descanso', text: '', rest: true });
+ });
  it('uses Monday when the PDF does not name a weekday', () => {
   const result = localWeekFromText('Treino A\nSupino · 3×10 · 40kg', 'workout');
   expect(result.mon.title).toBe('Treino A');

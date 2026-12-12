@@ -41,3 +41,4 @@ use the editor.
 - Private images, videos and audio share `attachment.tsx` with short-lived signed URLs. Why: all attachment surfaces recheck current team access when renewing links.
 - Demo fixtures use a fixed reference date and authenticated profile forms wait for account loading. Why: server rendering must match hydration and real account forms must never start with demo values.
 - Theme state lives in a shared client-side provider, restores device storage after hydration, and switches global semantic CSS tokens and toast appearance. Why: every screen uses the same preference without mixing presentation settings into health records.
+- PDF prescription imports extract selectable text in the browser and send only that text to an authenticated AI server function; staff preview and choose how to merge before saving. Why: avoids storing health PDFs and preserves role checks and explicit confirmation.
