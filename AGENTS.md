@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## PN TEAM rules
+## PN CLUB rules
 - Roles live only in `user_roles`; public signup gets the student role, staff roles come from single-use email-bound invitations. Why: prevents self-promotion.
 - Health data access is scoped by `student_teams`: personal acts on workouts/pain, nutritionist on meals/nutrition, admin manages access only. Why: least-privilege access to sensitive data.
 - Signed-out visitors see an in-memory demo with a profile switcher; signed-in users only see Cloud data. Why: demo never mixes with real records.

@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PN TEAM" },
+      { title: "PN CLUB" },
       { name: "description", content: "Seu treino, sua nutrição e sua equipe, juntos." },
-      { name: "author", content: "PN TEAM" },
-      { property: "og:title", content: "PN TEAM" },
+      { name: "author", content: "PN CLUB" },
+      { property: "og:title", content: "PN CLUB" },
       { property: "og:description", content: "Seu treino, sua nutrição e sua equipe, juntos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

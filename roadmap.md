@@ -1,4 +1,4 @@
-# PN TEAM
+# PN CLUB
 - [x] Build the five designed screens with the original bear and fresh media.
 - [x] Connect accounts, profiles (name, photo, goals and preferences) and onboarding to Cloud.
 - [x] Enforce invitation-only staff access and distinct personal, nutritionist and administrator permissions.
